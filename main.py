@@ -33,12 +33,14 @@ import os
 
 ENTRY = (
     "I didn't vanish — I eloped with a gust of wind; he promised me "
-    "Paris, ditched me in a puddle behind the bakery, and now my bent "
+    "Paris, ditched me in a puddle behind a bakery, and now my bent "
     "ribs spell 'regret' every time it drizzles."
 )
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 280, len(ENTRY)
+    assert "\n" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
